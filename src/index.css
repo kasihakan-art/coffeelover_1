@@ -3,9 +3,12 @@
 @theme {
   --color-forest: #12271e;
   --color-forest-light: #1b3a2c;
+  --color-forest-deep: #0a1712;
   --color-gold: #d9c6a5;
   --color-gold-deep: #b9a07a;
+  --color-gold-ink: #7d6335;
   --color-cream: #f4f1e8;
+  --color-sand: #f6e9d2;
   --font-heading: "Nunito", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Lora", ui-serif, Georgia, serif;
 }

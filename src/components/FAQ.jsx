@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "Do you supply cafés and offices?",
-    a: "We do. Our Café & Office plan includes wholesale beans, equipment setup, barista training and a dedicated account roaster. Tell us your volume in the contact form and we will build a quote around it.",
+    a: "We do. Our Café & Office plan includes wholesale beans, equipment setup, barista training and a dedicated account roaster. Tell us your volume in the order form below and we will build a quote around it.",
   },
   {
     q: "What grind should I order?",
@@ -31,20 +31,24 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-24 bg-forest py-24 sm:py-28 lg:py-32"
+      className="scroll-mt-32 bg-white pb-24 sm:pb-28"
       aria-labelledby="faq-heading"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Questions"
-            title="Everything you'd ask over a cup"
-            intro="Short answers to what coffee lovers ask us most. Anything else — the contact form is just below."
+            title={
+              <>
+                Everything you'd ask{" "}
+                <span className="text-gold-ink">over a cup</span>
+              </>
+            }
+            intro="Short answers to what coffee lovers ask us most. Anything else — the order form is just below."
           />
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="mt-14 space-y-4">
+          <div className="mt-12 space-y-4">
             {FAQS.map((item, i) => {
               const isOpen = openIndex === i;
               const panelId = `faq-panel-${i}`;
@@ -53,10 +57,10 @@ export default function FAQ() {
               return (
                 <div
                   key={item.q}
-                  className={`overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-400 ${
+                  className={`overflow-hidden rounded-[1.4rem] border transition-all duration-400 ${
                     isOpen
-                      ? "border-gold/45 bg-cream/[0.07]"
-                      : "border-gold/15 bg-cream/[0.03] hover:border-gold/30"
+                      ? "border-gold-deep/50 bg-sand shadow-[0_20px_45px_-30px_rgba(18,39,30,0.5)]"
+                      : "border-forest/10 bg-white shadow-[0_14px_35px_-28px_rgba(18,39,30,0.45)] hover:border-gold/50"
                   }`}
                 >
                   <h3>
@@ -66,19 +70,19 @@ export default function FAQ() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenIndex(isOpen ? -1 : i)}
-                      className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold sm:px-7"
+                      className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-deep sm:px-7"
                     >
                       <span
                         className={`font-heading text-base font-extrabold transition-colors duration-300 sm:text-lg ${
-                          isOpen ? "text-gold" : "text-cream"
+                          isOpen ? "text-gold-ink" : "text-forest"
                         }`}
                       >
                         {item.q}
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 font-heading text-lg text-gold transition-all duration-400 ${
-                          isOpen ? "rotate-45 bg-gold/15" : ""
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-deep/50 font-heading text-lg text-gold-ink transition-all duration-400 ${
+                          isOpen ? "rotate-45 bg-gold/40" : "bg-sand/60"
                         }`}
                       >
                         +
@@ -93,7 +97,7 @@ export default function FAQ() {
                     hidden={!isOpen}
                     className="px-6 pb-6 sm:px-7"
                   >
-                    <p className="border-t border-gold/15 pt-4 font-body text-sm leading-relaxed text-cream/75 sm:text-base">
+                    <p className="border-t border-gold-deep/25 pt-4 font-body text-sm leading-relaxed text-forest/75 sm:text-base">
                       {item.a}
                     </p>
                   </div>

@@ -1,128 +1,142 @@
+import { useState } from "react";
 import Reveal from "./Reveal.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 import DrinkMeButton from "./DrinkMeButton.jsx";
+
+const TABS = ["All Plans", "For Home", "For Office"];
 
 const PLANS = [
   {
     name: "Daily Drinker",
     price: "90",
-    tagline: "For the one-cup-a-day loyalist",
-    features: [
-      "250g single-origin beans",
-      "Roasted to order, delivered monthly",
-      "Whole bean or ground to spec",
-      "Brew guide included",
-    ],
-    featured: false,
+    image: "/images/bag.jpg",
+    alt: "Kraft bags of freshly roasted ABC house coffee",
+    audience: "For Home",
+    popular: false,
+    description:
+      "250g single-origin beans, roasted to order and delivered monthly. Whole bean or ground to spec, brew guide included.",
   },
   {
     name: "Best Origin Coffee",
     price: "238",
-    tagline: "Our most-poured subscription",
-    features: [
-      "2 × 250g rotating origins",
-      "Fortnightly roast-to-door delivery",
-      "Early access to micro-lots",
-      "Tasting notes from the roaster",
-      "Free delivery across Hong Kong",
-    ],
-    featured: true,
+    image: "/images/hero-coffee.jpg",
+    alt: "An iced latte poured from ABC's rotating single origins",
+    audience: "For Home",
+    popular: true,
+    description:
+      "2 × 250g rotating origins, fortnightly roast-to-door delivery, early micro-lot access and tasting notes from the roaster.",
   },
   {
     name: "Café & Office",
     price: "880",
-    tagline: "Wholesale, equipment & training",
-    features: [
-      "5kg+ monthly wholesale supply",
-      "Grinder & espresso machine setup",
-      "On-site barista training",
-      "Dedicated account roaster",
-    ],
-    featured: false,
+    image: "/images/beans.jpg",
+    alt: "Freshly roasted wholesale beans from ABC Hong Kong",
+    audience: "For Office",
+    popular: false,
+    description:
+      "5kg+ monthly wholesale supply, grinder & espresso machine setup, on-site barista training and a dedicated account roaster.",
   },
 ];
 
 export default function Pricing() {
+  const [tab, setTab] = useState(TABS[0]);
+  const visible =
+    tab === TABS[0] ? PLANS : PLANS.filter((p) => p.audience === tab);
+
   return (
     <section
       id="pricing"
-      className="relative scroll-mt-24 bg-[#0d1f18] py-24 sm:py-28 lg:py-32"
+      className="scroll-mt-32 bg-white pb-24 sm:pb-28"
       aria-labelledby="pricing-heading"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(217,198,165,0.08),transparent_55%)]"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Pricing"
-            title="Choose how much coffee runs through your veins"
-            intro="Straightforward monthly plans. Pause, skip or cancel anytime — no contracts, just coffee."
+            title={
+              <>
+                Our <span className="text-gold-ink">Signature</span> Plans
+              </>
+            }
+            intro="Straightforward monthly plans — pause, skip or cancel anytime. No contracts, just coffee."
           />
         </Reveal>
 
-        <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
-          {PLANS.map((plan, i) => (
-            <Reveal key={plan.name} delay={i * 140} className="h-full">
-              <article
-                className={`relative flex h-full flex-col rounded-3xl border p-8 transition-all duration-500 sm:p-9 ${
-                  plan.featured
-                    ? "border-gold/60 bg-gradient-to-b from-gold/[0.14] to-cream/[0.04] shadow-[0_40px_80px_-40px_rgba(217,198,165,0.45)] lg:-translate-y-4"
-                    : "border-gold/15 bg-cream/[0.04] hover:-translate-y-1 hover:border-gold/35"
-                } backdrop-blur-xl`}
-              >
-                {plan.featured && (
-                  <p className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gold px-4 py-1.5 font-heading text-[11px] font-black uppercase tracking-widest text-forest">
-                    Most popular
-                  </p>
-                )}
+        {/* Filter tabs */}
+        <Reveal delay={100}>
+          <div
+            role="tablist"
+            aria-label="Filter plans by audience"
+            className="mt-10 flex flex-wrap justify-center gap-3"
+          >
+            {TABS.map((t) => {
+              const active = tab === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setTab(t)}
+                  className={`rounded-full px-6 py-2.5 font-heading text-sm font-bold tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep focus-visible:ring-offset-2 ${
+                    active
+                      ? "bg-forest text-cream shadow-[0_14px_30px_-14px_rgba(18,39,30,0.7)]"
+                      : "bg-forest/5 text-forest/70 hover:bg-sand hover:text-forest"
+                  }`}
+                >
+                  {t}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
 
-                <h3 className="font-heading text-xl font-extrabold text-cream">
-                  {plan.name}
-                </h3>
-                <p className="mt-1 font-body text-sm italic text-gold">
-                  {plan.tagline}
-                </p>
-
-                <p className="mt-7 flex items-baseline gap-1.5">
-                  <span className="font-body text-lg text-cream/60">HK$</span>
-                  <span className="font-heading text-5xl font-black text-cream">
-                    {plan.price}
-                  </span>
-                  <span className="font-body text-sm text-cream/60">
-                    / month
-                  </span>
-                </p>
-
-                <div
-                  aria-hidden="true"
-                  className="my-7 h-px w-full bg-gradient-to-r from-transparent via-gold/40 to-transparent"
-                />
-
-                <ul className="flex-1 space-y-3.5">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-3 font-body text-sm leading-relaxed text-cream/80"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/15 text-[11px] font-bold text-gold"
-                      >
-                        ✓
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-9">
-                  <DrinkMeButton
-                    href="#contact"
-                    className={plan.featured ? "w-full" : "w-full"}
+        {/* Plan cards */}
+        <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {visible.map((plan, i) => (
+            <Reveal key={plan.name} delay={i * 120} className="h-full">
+              <article className="group flex h-full flex-col rounded-[1.75rem] border border-forest/10 bg-white p-4 pb-6 shadow-[0_25px_55px_-35px_rgba(18,39,30,0.5)] transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_38px_70px_-35px_rgba(18,39,30,0.6)]">
+                <div className="relative overflow-hidden rounded-[1.4rem]">
+                  <img
+                    src={plan.image}
+                    alt={plan.alt}
+                    loading="lazy"
+                    className="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-gold text-base text-forest shadow-md"
+                  >
+                    ★
+                  </span>
+                  {plan.popular && (
+                    <span className="absolute left-3 top-3 rounded-full bg-forest px-3.5 py-1.5 font-heading text-[11px] font-extrabold uppercase tracking-widest text-cream shadow-md">
+                      Most popular
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-1 flex-col px-2.5 pt-5">
+                  <h3 className="font-heading text-xl font-extrabold text-forest">
+                    {plan.name}
+                  </h3>
+                  <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-forest/65">
+                    {plan.description}
+                  </p>
+
+                  <div className="mt-6 flex items-end justify-between gap-3">
+                    <p>
+                      <span className="font-heading text-sm font-bold text-forest/70">
+                        HK$
+                      </span>{" "}
+                      <span className="font-heading text-3xl font-black text-gold-ink">
+                        {plan.price}
+                      </span>{" "}
+                      <span className="font-body text-xs text-forest/70">
+                        / month
+                      </span>
+                    </p>
+                    <DrinkMeButton size="sm" href="#contact" />
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -130,9 +144,9 @@ export default function Pricing() {
         </div>
 
         <Reveal>
-          <p className="mt-10 text-center font-body text-sm text-cream/60">
-            All prices in HKD and include island-wide delivery. Wholesale
-            invoicing available for cafés and offices.
+          <p className="mt-10 text-center font-body text-sm text-forest/65">
+            All prices in HKD with island-wide delivery. Wholesale invoicing
+            available for cafés and offices.
           </p>
         </Reveal>
       </div>

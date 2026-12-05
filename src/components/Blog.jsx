@@ -9,7 +9,8 @@ const POSTS = [
     title: "Why we work with local farmers in the New Territories",
     excerpt:
       "Short supply chains mean better pay for growers and brighter cups for you. A look at the relationships behind our house coffee.",
-    accent: "from-gold/25",
+    image: "/images/barista.jpg",
+    alt: "A barista at work behind the ABC coffee bar",
   },
   {
     tag: "Brew guide",
@@ -18,7 +19,8 @@ const POSTS = [
     title: "The 4:6 method: a pour-over that forgives mistakes",
     excerpt:
       "Our head roaster's go-to recipe for busy mornings — one dripper, two pours of patience, zero bitterness.",
-    accent: "from-[#7fa88f]/30",
+    image: "/images/flatlay.jpg",
+    alt: "A cup of latte art beside a croissant on a café table",
   },
   {
     tag: "Roastery",
@@ -27,7 +29,8 @@ const POSTS = [
     title: "Reading a roast curve without a chemistry degree",
     excerpt:
       "First crack, development time, and the 30 seconds that decide whether your coffee tastes like caramel or charcoal.",
-    accent: "from-[#c9a227]/25",
+    image: "/images/beans.jpg",
+    alt: "Freshly roasted coffee beans fresh out of the drum",
   },
 ];
 
@@ -35,56 +38,64 @@ export default function Blog() {
   return (
     <section
       id="journal"
-      className="relative scroll-mt-24 bg-[#0d1f18] py-24 sm:py-28 lg:py-32"
+      className="scroll-mt-32 bg-white py-20 sm:py-24"
       aria-labelledby="journal-heading"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="From the journal"
-            title="Stories steeped in the craft"
+            title={
+              <>
+                Stories steeped in the{" "}
+                <span className="text-gold-ink">craft</span>
+              </>
+            }
             intro="Field notes, brew recipes and roastery deep-dives — written by the people who actually roast your beans."
           />
         </Reveal>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {POSTS.map((post, i) => (
-            <Reveal key={post.title} delay={i * 130} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gold/15 bg-cream/[0.04] backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.85)]">
-                {/* Decorative header band */}
-                <div
-                  aria-hidden="true"
-                  className={`relative h-36 overflow-hidden bg-gradient-to-br ${post.accent} to-forest`}
-                >
-                  <span className="absolute -right-8 -top-8 h-32 w-32 rounded-full border border-cream/20" />
-                  <span className="absolute bottom-4 left-5 rounded-full border border-cream/25 bg-forest/50 px-3.5 py-1 font-heading text-[10px] font-bold uppercase tracking-widest text-cream backdrop-blur-sm">
+            <Reveal key={post.title} delay={i * 120} className="h-full">
+              <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white shadow-[0_25px_55px_-35px_rgba(18,39,30,0.5)] transition-all duration-500 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_38px_70px_-35px_rgba(18,39,30,0.6)]">
+                <div className="relative h-44 overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-cream/95 px-3.5 py-1.5 font-heading text-[10px] font-extrabold uppercase tracking-widest text-gold-ink shadow-sm backdrop-blur-sm">
                     {post.tag}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-7">
-                  <p className="flex items-center gap-3 font-body text-xs text-cream/55">
-                    <time dateTime="2026-11-12">{post.date}</time>
-                    <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/60" />
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="flex items-center gap-3 font-body text-xs text-forest/70">
+                    <time>{post.date}</time>
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 rounded-full bg-gold-deep"
+                    />
                     <span>{post.read}</span>
                   </p>
 
-                  <h3 className="mt-3 font-heading text-lg font-extrabold leading-snug text-cream transition-colors duration-300 group-hover:text-gold">
+                  <h3 className="mt-2.5 font-heading text-lg font-extrabold leading-snug text-forest transition-colors duration-300 group-hover:text-gold-deep">
                     <a
                       href="#journal"
-                      className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
                     >
                       {post.title}
                     </a>
                   </h3>
 
-                  <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-cream/70">
+                  <p className="mt-2.5 flex-1 font-body text-sm leading-relaxed text-forest/65">
                     {post.excerpt}
                   </p>
 
                   <a
                     href="#journal"
-                    className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="mt-5 inline-flex items-center gap-2 font-heading text-sm font-bold text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep"
                     aria-label={`Read article: ${post.title}`}
                   >
                     Read article
@@ -100,18 +111,6 @@ export default function Blog() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={100}>
-          <p className="mt-12 text-center">
-            <a
-              href="#journal"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-7 py-3 font-heading text-sm font-bold tracking-wide text-gold transition-all duration-300 hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1f18]"
-            >
-              View all articles
-              <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </Reveal>
       </div>
     </section>
   );

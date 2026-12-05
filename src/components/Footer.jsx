@@ -1,43 +1,50 @@
-import DrinkMeButton from "./DrinkMeButton.jsx";
-
 const NAV = [
   { href: "#services", label: "Services" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#pricing", label: "Plans" },
   { href: "#journal", label: "Journal" },
-  { href: "#contact", label: "Contact" },
+  { href: "#faq", label: "FAQ" },
+];
+
+const CONTACTS = [
+  {
+    icon: "📞",
+    label: "Call the roastery",
+    value: "+852 2123 4567",
+    href: "tel:+85221234567",
+  },
+  {
+    icon: "✉️",
+    label: "Email us",
+    value: "hello@abchongkong.com",
+    href: "mailto:hello@abchongkong.com",
+  },
+  {
+    icon: "📍",
+    label: "Visit us",
+    value: "18 Wing Lok Street, Sheung Wan, Hong Kong",
+    href: "#contact",
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-gold/15 bg-[#0a1712] pt-20 pb-10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Closing CTA */}
-        <div className="flex flex-col items-center gap-6 border-b border-gold/15 pb-16 text-center">
-          <p className="font-body text-lg italic text-gold sm:text-xl">
-            One last sip?
-          </p>
-          <h2 className="max-w-2xl font-heading text-3xl font-black text-cream sm:text-4xl">
-            Make coffee the best part of your day.
-          </h2>
-          <DrinkMeButton size="lg" href="#pricing" />
-        </div>
-
-        {/* Footer grid */}
-        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-forest pb-10 pt-16 text-cream">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
           <div>
             <a
               href="#top"
-              className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span
                 aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-gold/10 font-heading text-lg font-black text-gold"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold-deep font-heading text-base font-black text-forest"
               >
                 ABC
               </span>
               <span className="leading-tight">
-                <span className="block font-heading text-sm font-extrabold tracking-widest text-cream">
+                <span className="block font-heading text-sm font-extrabold tracking-widest">
                   ABC HONG KONG
                 </span>
                 <span className="block font-body text-[11px] italic text-gold">
@@ -46,14 +53,15 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-5 max-w-xs font-body text-sm leading-relaxed text-cream/65">
-              We are a coffee provider company worked with local farmers —
-              bringing single-origin freshness to every corner of Hong Kong.
+              Bringing coffee lovers and local farmers together — one freshly
+              roasted cup at a time.
             </p>
           </div>
 
+          {/* Navigation */}
           <nav aria-label="Footer navigation">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-gold">
-              Explore
+            <h3 className="font-heading text-base font-extrabold text-cream">
+              Navigation
             </h3>
             <ul className="mt-5 space-y-3">
               {NAV.map((link) => (
@@ -69,48 +77,40 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-gold">
-              Roastery
+          {/* Contact */}
+          <div className="md:col-span-2 lg:col-span-2">
+            <h3 className="font-heading text-base font-extrabold text-cream">
+              Contact
             </h3>
-            <address className="mt-5 font-body text-sm not-italic leading-relaxed text-cream/70">
-              18 Wing Lok Street
-              <br />
-              Sheung Wan, Hong Kong
-              <br />
-              Mon–Sat · 9:00–18:00
-            </address>
-          </div>
-
-          <div>
-            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-gold">
-              Say hello
-            </h3>
-            <ul className="mt-5 space-y-3 font-body text-sm text-cream/70">
-              <li>
-                <a
-                  href="mailto:hello@abchongkong.com"
-                  className="transition-colors duration-300 hover:text-gold focus-visible:outline-none focus-visible:text-gold"
-                >
-                  hello@abchongkong.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+85221234567"
-                  className="transition-colors duration-300 hover:text-gold focus-visible:outline-none focus-visible:text-gold"
-                >
-                  +852 2123 4567
-                </a>
-              </li>
+            <ul className="mt-5 space-y-4">
+              {CONTACTS.map((item) => (
+                <li key={item.label} className="flex items-start gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-sm text-forest"
+                  >
+                    {item.icon}
+                  </span>
+                  <span className="font-body text-sm leading-relaxed text-cream/70">
+                    <span className="sr-only">{item.label}: </span>
+                    <a
+                      href={item.href}
+                      className="transition-colors duration-300 hover:text-gold focus-visible:outline-none focus-visible:text-gold"
+                    >
+                      {item.value}
+                    </a>
+                  </span>
+                </li>
+              ))}
             </ul>
-            <div className="mt-6 flex gap-3" aria-label="Social media links">
+
+            <div className="mt-7 flex gap-3" aria-label="Social media links">
               {["IG", "FB", "LI"].map((social) => (
                 <a
                   key={social}
                   href="#top"
                   aria-label={social}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 font-heading text-xs font-bold text-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 font-heading text-xs font-bold text-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {social}
                 </a>
@@ -119,8 +119,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-gold/15 pt-8 text-center sm:flex-row sm:text-left">
-          <p className="font-body text-xs text-cream/50">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-gold/15 pt-8 text-center sm:flex-row sm:text-left">
+          <p className="font-body text-xs text-cream/60">
             © {new Date().getFullYear()} ABC Hong Kong Limited. All rights
             reserved.
           </p>
