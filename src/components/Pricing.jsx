@@ -9,7 +9,7 @@ const PLANS = [
   {
     name: "Daily Drinker",
     price: "90",
-    image: "/images/bag.jpg",
+    image: `${import.meta.env.BASE_URL}images/bag.jpg`,
     alt: "Kraft bags of freshly roasted ABC house coffee",
     audience: "For Home",
     popular: false,
@@ -19,7 +19,7 @@ const PLANS = [
   {
     name: "Best Origin Coffee",
     price: "238",
-    image: "/images/hero-coffee.jpg",
+    image: `${import.meta.env.BASE_URL}images/hero-coffee.jpg`,
     alt: "An iced latte poured from ABC's rotating single origins",
     audience: "For Home",
     popular: true,
@@ -29,7 +29,7 @@ const PLANS = [
   {
     name: "Café & Office",
     price: "880",
-    image: "/images/beans.jpg",
+    image: `${import.meta.env.BASE_URL}images/beans.jpg`,
     alt: "Freshly roasted wholesale beans from ABC Hong Kong",
     audience: "For Office",
     popular: false,

@@ -16,7 +16,7 @@ export default function About() {
               className="absolute -left-6 top-10 hidden h-[calc(100%-5rem)] w-44 rounded-t-full border-[12px] border-gold-deep sm:-left-12 sm:block"
             />
             <img
-              src="/images/barista.jpg"
+              src={`${import.meta.env.BASE_URL}images/barista.jpg`}
               alt="An ABC roaster pouring latte art at the bar"
               loading="lazy"
               className="relative w-full rounded-t-[9rem] rounded-b-[2rem] rounded-bl-[2rem] object-cover shadow-[0_45px_80px_-45px_rgba(18,39,30,0.7)] sm:rounded-t-[11rem]"

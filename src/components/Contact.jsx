@@ -163,7 +163,7 @@ export default function Contact() {
             {/* Photo */}
             <div className="relative hidden min-h-[26rem] lg:block">
               <img
-                src="/images/flatlay.jpg"
+                src={`${import.meta.env.BASE_URL}images/flatlay.jpg`}
                 alt="A cup of ABC latte art and a croissant on a café table"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"

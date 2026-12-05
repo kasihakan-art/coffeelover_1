@@ -9,7 +9,7 @@ const POSTS = [
     title: "Why we work with local farmers in the New Territories",
     excerpt:
       "Short supply chains mean better pay for growers and brighter cups for you. A look at the relationships behind our house coffee.",
-    image: "/images/barista.jpg",
+    image: `${import.meta.env.BASE_URL}images/barista.jpg`,
     alt: "A barista at work behind the ABC coffee bar",
   },
   {
@@ -19,7 +19,7 @@ const POSTS = [
     title: "The 4:6 method: a pour-over that forgives mistakes",
     excerpt:
       "Our head roaster's go-to recipe for busy mornings — one dripper, two pours of patience, zero bitterness.",
-    image: "/images/flatlay.jpg",
+    image: `${import.meta.env.BASE_URL}images/flatlay.jpg`,
     alt: "A cup of latte art beside a croissant on a café table",
   },
   {
@@ -29,7 +29,7 @@ const POSTS = [
     title: "Reading a roast curve without a chemistry degree",
     excerpt:
       "First crack, development time, and the 30 seconds that decide whether your coffee tastes like caramel or charcoal.",
-    image: "/images/beans.jpg",
+    image: `${import.meta.env.BASE_URL}images/beans.jpg`,
     alt: "Freshly roasted coffee beans fresh out of the drum",
   },
 ];

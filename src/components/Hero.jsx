@@ -64,7 +64,7 @@ export default function Hero() {
               className="absolute inset-0 rounded-full bg-gradient-to-br from-[#ecd9b4] via-gold to-gold-deep shadow-[0_45px_90px_-40px_rgba(217,198,165,0.55)]"
             />
             <img
-              src="/images/hero-coffee.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero-coffee.jpg`}
               alt="Iced latte in a tall glass, an ABC Hong Kong signature pour"
               className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-full object-cover"
               loading="eager"
